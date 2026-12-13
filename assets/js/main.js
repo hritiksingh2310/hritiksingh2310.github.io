@@ -21,6 +21,10 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach((el) => io.observe(el));
+    // Failsafe: some embedded viewers never fire the observer; never leave content hidden
+    setTimeout(() => {
+      if (!document.querySelector(".reveal.in")) revealEls.forEach((el) => el.classList.add("in"));
+    }, 2500);
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
   }
